@@ -1,24 +1,24 @@
 package com.example.helloutm;
 
 import android.os.Bundle;
-
+import android.widget.Button;
+import android.widget.TextView;
+import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+
+        TextView tvGreeting = findViewById(R.id.tvGreeting);
+        Button btnHello = findViewById(R.id.btnHello);
+
+        btnHello.setOnClickListener(v -> {
+            tvGreeting.setText("Selamat datang ke UTMSPACE!");
+            Toast.makeText(this, "Button tapped!",
+                    Toast.LENGTH_SHORT).show();
         });
     }
 }
